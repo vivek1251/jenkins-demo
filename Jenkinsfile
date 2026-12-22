@@ -16,6 +16,14 @@ pipeline {
             }
         }
 
+stage('Docker Build') {
+    steps {
+        echo 'Building Docker image...'
+        sh 'docker build -t jenkins-python-app:latest .'
+        sh 'docker images'
+    }
+}
+
         
 
 
