@@ -16,12 +16,20 @@ pipeline {
             }
         }
 
-        stage('Test') {
-            steps {
-                echo 'Running automated Python tests...'
-                sh 'python3 -m unittest -v test_app.py'
-            }
+        
+stage('Test') {
+    steps {
+        echo 'Running automated Python tests...'
+        sh 'python3 -m unittest -v test_app.py'
+    }
+    post {
+        always {
+            sh 'python3 -m unittest test_app.py > test-output.txt 2>&1 || true'
+            archiveArtifacts artifacts: 'test-output.txt', allowEmptyArchive: true
         }
+    }
+}
+
 
         stage('Deploy') {
             steps {
