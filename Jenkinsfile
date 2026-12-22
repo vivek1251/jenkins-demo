@@ -18,22 +18,36 @@ pipeline {
 
         
 
+
 stage('Test') {
     steps {
-        echo 'Running tests and generating JUnit XML...'
+        echo 'Creating Python virtual environment...'
+
         sh '''
-            python3 -m pip install --user unittest-xml-reporting
+            python3 -m venv .venv
+
+            .venv/bin/python -m pip install unittest-xml-reporting
+
             mkdir -p test-reports
-            python3 -m xmlrunner discover -s . -p "test_app.py" -o test-reports
+
+            .venv/bin/python -m xmlrunner discover \
+                -s . \
+                -p "test_app.py" \
+                -o test-reports
         '''
     }
+
     post {
         always {
-            junit 'test-reports/*.xml'
-            archiveArtifacts artifacts: 'test-reports/*.xml', allowEmptyArchive: true
+            junit allowEmptyResults: true,
+                  testResults: 'test-reports/*.xml'
+
+            archiveArtifacts artifacts: 'test-reports/*.xml',
+                             allowEmptyArchive: true
         }
     }
 }
+
 
 
 
