@@ -11,15 +11,15 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Building Python application...'
+                echo 'Checking Python version...'
                 sh 'python3 --version'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing Python application...'
-                sh 'python3 app.py'
+                echo 'Running automated Python tests...'
+                sh 'python3 -m unittest -v test_app.py'
             }
         }
 
