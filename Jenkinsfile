@@ -17,18 +17,24 @@ pipeline {
         }
 
         
+
 stage('Test') {
     steps {
-        echo 'Running automated Python tests...'
-        sh 'python3 -m unittest -v test_app.py'
+        echo 'Running tests and generating JUnit XML...'
+        sh '''
+            python3 -m pip install --user unittest-xml-reporting
+            mkdir -p test-reports
+            python3 -m xmlrunner discover -s . -p "test_app.py" -o test-reports
+        '''
     }
     post {
         always {
-            sh 'python3 -m unittest test_app.py > test-output.txt 2>&1 || true'
-            archiveArtifacts artifacts: 'test-output.txt', allowEmptyArchive: true
+            junit 'test-reports/*.xml'
+            archiveArtifacts artifacts: 'test-reports/*.xml', allowEmptyArchive: true
         }
     }
 }
+
 
 
         stage('Deploy') {
