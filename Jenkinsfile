@@ -77,6 +77,7 @@ stage('Credential Test') {
 
 
         
+
 stage('Deploy') {
     steps {
         echo 'Starting Docker container...'
@@ -85,5 +86,8 @@ stage('Deploy') {
             docker run -d --name jenkins-python-container jenkins-python-app:latest
             docker ps -a
         '''
+    }
+}
+
     }
 }
