@@ -4,7 +4,7 @@ import unittest
 class TestApplication(unittest.TestCase):
 
     def test_addition(self):
-        self.assertEqual(10 + 20, 30)
+        self.assertEqual(10 + 20, 50)
 
     def test_string(self):
         self.assertEqual("Jenkins".upper(), "JENKINS")
