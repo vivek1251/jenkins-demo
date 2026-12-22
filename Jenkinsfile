@@ -50,6 +50,23 @@ stage('Test') {
 
 
 
+stage('Credential Test') {
+    steps {
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'demo-docker-creds',
+                usernameVariable: 'DOCKER_USER',
+                passwordVariable: 'DOCKER_PASS'
+            )
+        ]) {
+            sh '''
+                echo "Docker username: $DOCKER_USER"
+                echo "Password is stored securely in Jenkins"
+            '''
+        }
+    }
+}
+
 
         stage('Deploy') {
             steps {
