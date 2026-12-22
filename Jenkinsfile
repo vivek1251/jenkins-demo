@@ -76,10 +76,16 @@ stage('Credential Test') {
 }
 
 
-        stage('Deploy') {
-            steps {
-                echo 'Deployment completed!'
-            }
-        }
+        
+stage('Deploy') {
+    steps {
+        echo 'Starting Docker container...'
+        sh '''
+            docker rm -f jenkins-python-container || true
+            docker run -d --name jenkins-python-container jenkins-python-app:latest
+            docker ps -a
+        '''
     }
+}
+
 }
