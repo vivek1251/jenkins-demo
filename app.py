@@ -1,1 +1,1 @@
-print("Automatic Jenkins build test!")
+print("Webhook triggered Jenkins automatically!")
