@@ -1,8 +1,5 @@
+FROM nginx:latest
 
-FROM python:3.12-slim
+RUN echo '<h1>Hello from Jenkins CI/CD!</h1>' > /usr/share/nginx/html/index.html
 
-WORKDIR /app
-
-COPY app.py .
-
-CMD ["python", "app.py"]
+EXPOSE 80
